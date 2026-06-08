@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dit domein is te koop / This domain is for sale</title>
+<title>This domain is for sale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -217,12 +217,11 @@
 <body>
 
 <div class="card">
-  <span class="tag">Te koop &nbsp;·&nbsp; For sale</span>
+  <span class="tag">For sale</span>
 
-  <h1>Dit domein<br>is te koop.</h1>
+  <h1>This domain<br>is for sale.</h1>
   <p class="subtitle">
-    Geïnteresseerd? Plaats een bod via het formulier.<br>
-    <span style="font-size:13px;">Interested? Place a bid using the form below.</span>
+    Interested? Place a bid using the form below.
   </p>
 
   <div class="divider"></div>
@@ -230,54 +229,54 @@
   <form id="bidForm" novalidate>
 
     <div class="form-group">
-      <label for="name">Naam / Name <span class="req">*</span></label>
-      <input type="text" id="name" name="name" placeholder="Voor- en achternaam" autocomplete="name">
-      <div class="field-error" id="err-name">Vul uw naam in. / Please enter your name.</div>
+      <label for="name">Name <span class="req">*</span></label>
+      <input type="text" id="name" name="name" placeholder="First and last name" autocomplete="name">
+      <div class="field-error" id="err-name">Please enter your name.</div>
     </div>
 
     <div class="form-group">
-      <label for="email">E-mailadres / E-mail address <span class="req">*</span></label>
-      <input type="email" id="email" name="email" placeholder="u@voorbeeld.nl" autocomplete="email">
-      <div class="field-error" id="err-email">Voer een geldig e-mailadres in. / Enter a valid email address.</div>
+      <label for="email">E-mail address <span class="req">*</span></label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+      <div class="field-error" id="err-email">Please enter a valid e-mail address.</div>
     </div>
 
     <div class="form-group">
-      <label for="bid">Bod in euro's excl. btw / Bid in euros excl. VAT <span class="req">*</span></label>
-      <input type="number" id="bid" name="bid" placeholder="" min="1">
-      <div class="field-error" id="err-bid">Voer een geldig bod in (minimaal €1). / Enter a valid bid (minimum €1).</div>
+      <label for="bid">Bid in euros excl. VAT <span class="req">*</span></label>
+      <div style="display:flex;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;" id="bidWrapper"><span style="padding:0 12px;font-size:15px;color:var(--muted);user-select:none;">€</span><input type="text" id="bid" name="bid" inputmode="numeric" autocomplete="off" style="border:none;background:transparent;padding:10px 14px 10px 0;flex:1;outline:none;font-family:inherit;font-size:14px;color:var(--text);"></div>
+      <div class="field-error" id="err-bid">Please enter a valid bid (minimum €1).</div>
     </div>
 
     <div class="form-group">
-      <label for="remark">Opmerking / Remark</label>
-      <textarea id="remark" name="remark" placeholder="Optioneel / Optional"></textarea>
+      <label for="remark">Remark</label>
+      <textarea id="remark" name="remark" placeholder="Optional"></textarea>
     </div>
 
     <div class="form-group">
-      <label>Verificatie / Verification <span class="req">*</span> <span class="lang">— geen robot? / not a robot?</span></label>
+      <label>Verification <span class="req">*</span> <span class="lang">— not a robot?</span></label>
       <div class="captcha-row">
         <span class="captcha-question" id="captchaQuestion"></span>
         <input type="number" class="captcha-input" id="captchaAnswer" placeholder="?" autocomplete="off">
       </div>
-      <div class="field-error" id="err-captcha">Antwoord onjuist. / Incorrect answer.</div>
+      <div class="field-error" id="err-captcha">Incorrect answer.</div>
     </div>
 
     <!-- honeypot -->
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-    <input type="hidden" name="_subject" value="Nieuw bod op domein / New domain bid">
+    <input type="hidden" name="_subject" value="New domain bid">
 
-    <button type="submit" class="btn" id="submitBtn">Bod versturen / Submit bid</button>
+    <button type="submit" class="btn" id="submitBtn">Submit bid</button>
 
   </form>
 
   <div class="success-msg" id="successMsg">
     <div class="check">✓</div>
-    <p>Bod ontvangen! / Bid received!</p>
-    <small>We nemen zo snel mogelijk contact op. / We will get back to you as soon as possible.</small>
+    <p>Bid received!</p>
+    <small>We will get back to you as soon as possible.</small>
   </div>
 
 </div>
 
-<footer>Domeinverkoop via privébieding &nbsp;·&nbsp; Private domain auction</footer>
+<footer>Private domain auction</footer>
 
 <script>
   (function() {
@@ -287,25 +286,44 @@
     var pair = nums[Math.floor(Math.random() * nums.length)];
     var a = pair[0], b = pair[1];
     document.getElementById('captchaQuestion').textContent =
-      'Wat is ' + a + ' + ' + b + '?  /  What is ' + a + ' + ' + b + '?';
+      'What is ' + a + ' + ' + b + '?';
 
     var form = document.getElementById('bidForm');
     var submitBtn = document.getElementById('submitBtn');
+    var bidInput = document.getElementById('bid');
+    var bidWrapper = document.getElementById('bidWrapper');
+
+    bidInput.addEventListener('input', function() {
+      var raw = this.value.replace(/\./g, '').replace(/\D/g, '');
+      if (raw === '') { this.value = ''; return; }
+      this.value = parseInt(raw, 10).toLocaleString('nl-NL');
+    });
+
+    bidInput.addEventListener('focus', function() {
+      bidWrapper.style.borderColor = 'var(--accent)';
+    });
+    bidInput.addEventListener('blur', function() {
+      bidWrapper.style.borderColor = 'var(--border)';
+    });
 
     function validateEmail(v) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
     }
 
+    function getRawBid() {
+      return parseInt(bidInput.value.replace(/\./g, ''), 10);
+    }
+
     function setError(field, errId, show) {
-      var el = document.getElementById(field);
       var err = document.getElementById(errId);
-      if (show) {
-        el.classList.add('error');
-        err.classList.add('visible');
-      } else {
-        el.classList.remove('error');
-        err.classList.remove('visible');
+      if (field === 'bid') {
+        if (show) { bidWrapper.style.borderColor = 'var(--error)'; err.classList.add('visible'); }
+        else { bidWrapper.style.borderColor = 'var(--border)'; err.classList.remove('visible'); }
+        return !show;
       }
+      var el = document.getElementById(field);
+      if (show) { el.classList.add('error'); err.classList.add('visible'); }
+      else { el.classList.remove('error'); err.classList.remove('visible'); }
       return !show;
     }
 
@@ -314,26 +332,26 @@
 
       var name = document.getElementById('name').value.trim();
       var email = document.getElementById('email').value.trim();
-      var bid = document.getElementById('bid').value;
+      var rawBid = getRawBid();
       var answer = parseInt(document.getElementById('captchaAnswer').value, 10);
 
       var ok = true;
       ok = setError('name', 'err-name', name.length < 2) && ok;
       ok = setError('email', 'err-email', !validateEmail(email)) && ok;
-      ok = setError('bid', 'err-bid', !bid || parseFloat(bid) < 1) && ok;
+      ok = setError('bid', 'err-bid', isNaN(rawBid) || rawBid < 1) && ok;
       ok = setError('captchaAnswer', 'err-captcha', isNaN(answer) || answer !== a + b) && ok;
 
       if (!ok) return;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Versturen… / Sending…';
+      submitBtn.textContent = 'Sending…';
 
       var data = {
         name: name,
         email: email,
-        bid: '€' + parseFloat(bid).toLocaleString('nl-NL') + ' excl. btw',
-        remark: document.getElementById('remark').value.trim() || '—',
-        _subject: 'Nieuw bod op domein / New domain bid'
+        bid: '\u20ac ' + rawBid.toLocaleString('nl-NL') + ' excl. VAT',
+        remark: document.getElementById('remark').value.trim() || '\u2014',
+        _subject: 'New domain bid'
       };
 
       fetch('https://formspree.io/f/xnjydzba', {
@@ -348,14 +366,14 @@
           document.getElementById('successMsg').style.display = 'block';
         } else {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Bod versturen / Submit bid';
-          alert('Er ging iets mis. Probeer het opnieuw. / Something went wrong. Please try again.');
+          submitBtn.textContent = 'Submit bid';
+          alert('Something went wrong. Please try again.');
         }
       })
       .catch(function() {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Bod versturen / Submit bid';
-        alert('Er ging iets mis. Probeer het opnieuw. / Something went wrong. Please try again.');
+        submitBtn.textContent = 'Submit bid';
+        alert('Something went wrong. Please try again.');
       });
     });
   })();
